@@ -76,55 +76,7 @@ The design consists of four functional blocks integrated through the top-level S
 
 ### Block Diagram
 
-```text
-                       APB MASTER
-                           |
-                   APB INTERFACE
-                           |
-                           v
-                  +----------------+
-                  |                |
-                  |   APB_SLAVE    |
-                  |                |
-                  | CR1 / CR2      |
-                  | BR / SR / DR   |
-                  |                |
-                  +----------------+
-                     |          ^
-                     |          |
-              Configuration     |
-                     |          |
-          +----------+----------+----------+
-          |                                 |
-          v                                 v
- +-------------------+             +-------------------+
- |                   |             |                   |
- |  BAUD GENERATOR   |             |   SLAVE SELECT    |
- |                   |             |                   |
- |  SPI Clock        |             |   SS Control      |
- |  Edge Detection   |             |   Transfer Timing |
- |                   |             |                   |
- +-------------------+             +-------------------+
-          |                                 |
-          +---------------+-----------------+
-                          |
-                          v
-                 +-------------------+
-                 |                   |
-                 | SHIFT REG BLOCK   |
-                 |                   |
-                 | MOSI Transmission |
-                 | MISO Reception    |
-                 |                   |
-                 +-------------------+
-                     |          ^
-                     |          |
-                    MOSI       MISO
-                     |          |
-                     +----------+
-                          |
-                    SPI PERIPHERAL
-```
+![SPI Master IP core block dig](Results/SPI_master_IP_core_block_dig.png)
 
 ### Design Flow
 
@@ -433,7 +385,7 @@ The baud-rate generator uses the divisor to control SPI clock timing.
 The slave-select controller uses the following transfer target:
 
 \[
-Target = 8 \times BD
+Target = 8 * BD
 \]
 
 The actual SPI clock frequency depends on the input system clock and the generated clock-divider behavior.
@@ -463,30 +415,6 @@ The following waveform represents the integrated top-level SPI Master simulation
 ![SPI Master Top-Level Simulation](Results/SPI_master_result.png)
 
 Individual block-level simulation result images are available in the `Results/` directory. They are retained for reference and are not embedded in this README.
-
-### Running Simulation in ModelSim
-
-Open ModelSim from the repository root directory.
-
-```tcl
-vlib work
-
-vlog rtl/baud_genrator.v
-vlog rtl/slave_select.v
-vlog rtl/shift_reg_block.v
-vlog rtl/APB_slave.v
-vlog rtl/SPI_master.v
-
-vlog tb/SPI_master_tb.v
-
-vsim work.SPI_master_tb
-
-add wave -r /*
-
-run -all
-```
-
-For individual module simulations, compile the corresponding RTL file and testbench, then simulate the relevant testbench module.
 
 ### Existing Simulation Evidence
 
@@ -654,9 +582,11 @@ APB-interface-SPI-master-IP-core-RTL-design/
 │   ├── baud_genrator_result.png
 │   ├── shift_register_result.png
 │   ├── slave_select_result.png
+│   ├── APB-Based SPI Master IP Core Banner.png
 │   │
 │   └── Synthesis/
 │       └── top_level_spi_master.png
+│       └── Synthesis_result.png
 │
 ├── Reference_materials/
 │   ├── ARM_AMBA3_APB.pdf
